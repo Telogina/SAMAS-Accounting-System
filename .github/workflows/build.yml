@@ -1,4 +1,5 @@
 
+
 name: Build SAMAS APK
 
 on:
@@ -20,29 +21,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      -      - name: Setup Android SDK
+
+      - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Accept Android SDK Licenses
-        run: yes | sdkmanager --licenses
-
-      - name: Install Android SDK Packages
-        run: |
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Install Android SDK
-        run: |
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Grant permission
+        run: chmod +x gradlew
 
       - name: Build APK
-        run: |
-          if [ -f gradlew ]; then
-            chmod +x gradlew
-            ./gradlew assembleDebug
-          else
-            echo "Android project files are missing"
-            exit 1
-          fi
+        run: ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
