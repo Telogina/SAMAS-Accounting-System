@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="am">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075c3b">
+  <meta name="description" content="SAMAS - Spiritual Associations Management & Audit System">
+  <title>SAMAS | የማኅበራት ሒሳብና ኦዲት ሥርዓት</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div id="loginView" class="login-shell">
+    <div class="login-card">
+      <div class="brand-mark">S</div>
+      <div class="eyebrow">SPIRITUAL ASSOCIATIONS MANAGEMENT & AUDIT SYSTEM</div>
+      <h1>ሳማስ | SAMAS</h1>
+      <p class="muted center">ሙሉ የሒሳብ ዑደት • GAAP • Amharic / English</p>
+      <form id="loginForm">
+        <label for="email">ኢሜይል / Email</label>
+        <input id="email" type="email" autocomplete="username" placeholder="name@example.com" required>
+        <label for="password">የይለፍ ቃል / Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="primary full" id="loginBtn" type="submit">ግባ / Sign in</button>
+        <p id="loginMessage" class="message" aria-live="polite"></p>
+      </form>
+      <div class="login-divider"><span>ወይም / OR</span></div>
+      <button id="demoBtn" class="secondary full" type="button">የሙከራ ሁኔታ ክፈት / Open Demo</button>
+      <p class="small muted center">Demo መረጃ በዚህ ስልክ ላይ ብቻ ይቀመጣል። Supabase Login ለቀጥታ የድርጅት መረጃ ይጠቀሙ።</p>
+    </div>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand-inline"><span class="brand-small">S</span><div><strong>SAMAS</strong><small>የማኅበራት ሒሳብና ኦዲት ሥርዓት</small></div></div>
+      <div class="top-actions">
+        <span id="connectionState" class="connection">● Local Demo</span>
+        <button id="languageBtn" class="outline light" type="button">English</button>
+        <button id="logoutBtn" class="outline light" type="button">ውጣ / Logout</button>
+      </div>
+    </header>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="org-block"><small>ድርጅት / ORGANIZATION</small><strong id="orgName">SAMAS Demo Organization</strong><small id="userRole">Administrator</small></div>
+        <nav id="mainNav"></nav>
+        <div class="sidebar-foot">SAMAS © 2026<br><small>Accrual basis • Double-entry</small></div>
+      </aside>
+      <main class="main">
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <div id="pageRoot"></div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
