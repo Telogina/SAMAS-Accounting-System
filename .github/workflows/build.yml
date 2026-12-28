@@ -1,5 +1,3 @@
-
-
 name: Build SAMAS APK
 
 on:
@@ -24,9 +22,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-
-      - name: Grant permission
-        run: chmod +x gradlew
+        with:
+          packages: ''
 
       - name: Build APK
         run: ./gradlew assembleDebug
